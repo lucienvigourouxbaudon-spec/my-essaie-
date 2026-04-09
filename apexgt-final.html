@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ApexGT — Supercar Driving Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#c0392b;
+  --red-light:#e74c3c;
+  --white:#ffffff;
+  --off-white:#e8e8e8;
+  --gray-300:#cccccc;
+  --gray-500:#888888;
+  --gray-700:#444444;
+  --gray-800:#222222;
+  --gray-900:#111111;
+  --black:#0a0a0a;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-cond:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --ease:0.3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--black);color:var(--off-white);overflow-x:hidden}
+img{display:block;max-width:100%}
+ul{list-style:none}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font-body)}
+
+/* ── BOUTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-cond);font-size:14px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:15px 36px;border:none;border-radius:3px;
+  transition:background var(--ease),transform .15s,border-color var(--ease);
+  white-space:nowrap
+}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-light);transform:translateY(-2px)}
+.btn-border{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-border:hover{border-color:#fff}
+.btn-full{width:100%;justify-content:center;padding:18px;font-size:15px;margin-top:8px}
+.triangle{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:9px solid #fff}
+
+/* ── NAVBAR ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;height:68px;
+  background:rgba(10,10,10,.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(192,57,43,.18);
+  transition:background var(--ease)
+}
+#nav.scrolled{background:rgba(10,10,10,.98)}
+.logo{font-family:var(--font-display);font-size:28px;letter-spacing:3px;color:#fff}
+.logo span{color:var(--red-light)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  font-family:var(--font-cond);font-size:13px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gray-300);
+  transition:color var(--ease);position:relative
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--red-light);
+  transition:width var(--ease)
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-btn{
+  font-family:var(--font-cond);font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;background:var(--red);
+  border:none;padding:10px 24px;border-radius:3px;
+  transition:background var(--ease)
+}
+.nav-btn:hover{background:var(--red-light)}
+.burger{
+  display:none;flex-direction:column;
+  justify-content:space-between;
+  width:24px;height:16px;
+  background:none;border:none;padding:0
+}
+.burger span{display:block;height:2px;background:#fff;border-radius:2px;transition:transform var(--ease),opacity var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mob{
+  position:fixed;top:68px;left:0;right:0;z-index:999;
+  background:var(--gray-900);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;flex-direction:column;
+  transform:translateY(-110%);
+  transition:transform var(--ease)
+}
+#mob.open{transform:translateY(0)}
+.mob-a{
+  font-family:var(--font-cond);font-size:16px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--off-white);padding:18px 1.5rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  transition:color var(--ease),background var(--ease)
+}
+.mob-a:hover{color:var(--red-light);background:rgba(255,255,255,.03)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 4rem 5rem;overflow:hidden
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=85') center 40%/cover;
+  filter:brightness(.42);
+  transform:scale(1.04);
+  animation:zoom 12s ease-out forwards
+}
+@keyframes zoom{to{transform:scale(1)}}
+.hero-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.97) 0%,rgba(10,10,10,.35) 50%,transparent 100%)
+}
+.hero-body{position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;
+  font-family:var(--font-cond);font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:6px 16px;margin-bottom:20px;border-radius:2px;
+  animation:up .6s ease .2s both
+}
+.dot{width:6px;height:6px;background:#fff;border-radius:50%}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(64px,9vw,110px);
+  line-height:.92;color:#fff;
+  margin-bottom:24px;max-width:800px;
+  animation:up .6s ease .35s both
+}
+.hero h1 span{color:var(--red-light)}
+.hero p{
+  font-size:17px;font-weight:300;color:var(--gray-300);
+  max-width:520px;line-height:1.7;margin-bottom:40px;
+  animation:up .6s ease .5s both
+}
+.hero-btns{display:flex;align-items:center;gap:20px;animation:up .6s ease .65s both}
+.scroll-hint{
+  position:absolute;bottom:2rem;right:4rem;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--gray-500);font-family:var(--font-cond);
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  animation:up .6s ease .8s both
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,transparent,var(--gray-500));
+  animation:pulse 2s infinite
+}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── STATS ── */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--gray-900);
+  border-top:2px solid var(--red);
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.stat{padding:28px 0;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+.stat:last-child{border-right:none}
+.snum{font-family:var(--font-display);font-size:42px;letter-spacing:1px;color:var(--red-light);line-height:1}
+.ssuf{font-family:var(--font-display);font-size:32px;color:var(--red-light)}
+.slbl{
+  font-family:var(--font-cond);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray-500);margin-top:4px;display:block
+}
+
+/* ── VOITURES ── */
+.cars{padding:6rem 4rem;background:var(--black)}
+.cars-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.eyebrow{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red-light);margin-bottom:8px}
+.sec-title{font-family:var(--font-display);font-size:52px;letter-spacing:1px;color:#fff;line-height:1}
+.cars-nb{font-family:var(--font-cond);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-500)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.card{position:relative;overflow:hidden;background:var(--gray-900);cursor:pointer}
+.card img{width:100%;height:260px;object-fit:cover;filter:brightness(.65);transition:transform .55s ease,filter .55s ease}
+.card:hover img{transform:scale(1.07);filter:brightness(.45)}
+.card:hover .cinfo{transform:translateY(0)}
+.card:hover .cov{opacity:1}
+.ctop{position:absolute;top:0;left:0;right:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start}
+.cpill{font-family:var(--font-cond);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 10px;border-radius:2px}
+.cprice{font-family:var(--font-cond);font-size:12px;font-weight:600;letter-spacing:1px;color:#fff;background:rgba(0,0,0,.65);padding:4px 10px;border-radius:2px}
+.cinfo{
+  position:absolute;bottom:0;left:0;right:0;padding:20px;
+  background:linear-gradient(to top,rgba(10,10,10,.95),transparent);
+  transform:translateY(10px);transition:transform .3s ease
+}
+.cname{font-family:var(--font-display);font-size:26px;letter-spacing:1px;color:#fff;line-height:1;margin-bottom:10px;font-weight:400}
+.cspecs{display:flex;gap:16px}
+.sv{font-family:var(--font-cond);font-size:16px;font-weight:700;color:var(--red-light);display:block}
+.sk{font-family:var(--font-cond);font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray-500);display:block}
+.cov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease}
+.cov-btn{
+  font-family:var(--font-cond);font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;border:1.5px solid #fff;
+  padding:12px 28px;background:transparent;border-radius:3px;
+  transition:background var(--ease),color var(--ease)
+}
+.cov-btn:hover{background:#fff;color:var(--black)}
+
+/* ── EXPERIENCE ── */
+.xp{display:grid;grid-template-columns:1fr 1fr}
+.xp-img{position:relative;overflow:hidden;min-height:520px}
+.xp-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform .6s ease}
+.xp-img:hover img{transform:scale(1.04)}
+.xp-fade{position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(10,10,10,.5))}
+.xp-txt{background:var(--gray-900);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.xp-txt .sec-title{font-size:44px;margin-bottom:24px}
+.xp-p{font-size:15px;font-weight:300;color:var(--gray-300);line-height:1.8;margin-bottom:30px}
+.xp-list{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.xp-li{display:flex;align-items:center;gap:14px;font-family:var(--font-cond);font-size:14px;font-weight:500;letter-spacing:.5px;color:var(--off-white)}
+.xp-dot{width:6px;height:6px;background:var(--red-light);border-radius:50%;flex-shrink:0}
+
+/* ── CIRCUITS ── */
+.circ{padding:6rem 4rem;background:var(--gray-900)}
+.circ-hd{margin-bottom:3rem}
+.circ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.cc{position:relative;overflow:hidden;cursor:pointer}
+.cc img{width:100%;height:220px;object-fit:cover;filter:brightness(.55);transition:transform .55s ease,filter .55s ease}
+.cc:hover img{transform:scale(1.08);filter:brightness(.35)}
+.cc-info{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(10,10,10,.92),transparent)}
+.cc-co{font-family:var(--font-cond);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red-light)}
+.cc-nm{font-family:var(--font-display);font-size:20px;letter-spacing:1px;color:#fff}
+
+/* ── FORMULAIRE ── */
+.apply{position:relative;padding:7rem 4rem;background:var(--black);text-align:center;overflow:hidden}
+.ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.ring1{width:400px;height:400px;border:1px solid rgba(192,57,43,.07)}
+.ring2{width:700px;height:700px;border:1px solid rgba(192,57,43,.04)}
+.ring3{width:1000px;height:1000px;border:1px solid rgba(192,57,43,.02)}
+.apply-in{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.apply h2{font-family:var(--font-display);font-size:clamp(48px,7vw,80px);color:#fff;letter-spacing:2px;line-height:1;margin-bottom:16px}
+.apply-sub{font-size:15px;font-weight:300;color:var(--gray-500);margin-bottom:48px;line-height:1.7}
+.form-box{background:var(--gray-900);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:2.5rem;text-align:left}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg-full{margin-bottom:16px}
+label{font-family:var(--font-cond);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-500)}
+input,select,textarea{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:3px;color:#fff;
+  font-family:var(--font-body);font-size:14px;
+  padding:12px 14px;outline:none;width:100%;
+  transition:border-color var(--ease),background var(--ease)
+}
+input::placeholder,textarea::placeholder{color:var(--gray-700)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);background:rgba(255,255,255,.07)}
+select option{background:var(--gray-800);color:#fff}
+textarea{resize:vertical;min-height:80px}
+.ferr{font-size:11px;color:var(--red-light);font-family:var(--font-cond);letter-spacing:1px;margin-top:2px}
+.ok-box{display:none;flex-direction:column;align-items:center;gap:16px;padding:3rem;background:var(--gray-900);border:1px solid rgba(255,255,255,.07);border-radius:8px}
+.ok-box.show{display:flex}
+.ok-ico{width:64px;height:64px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:700}
+.ok-box h3{font-family:var(--font-display);font-size:32px;letter-spacing:1px;color:#fff}
+.ok-box p{font-size:15px;color:var(--gray-500);max-width:360px;line-height:1.7}
+
+/* ── FOOTER ── */
+footer{background:var(--gray-900);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between}
+.flogo{font-family:var(--font-display);font-size:22px;letter-spacing:3px;color:#fff}
+.flogo span{color:var(--red-light)}
+.flinks{display:flex;gap:28px}
+.flinks a{font-family:var(--font-cond);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-500);transition:color var(--ease)}
+.flinks a:hover{color:#fff}
+.fcopy{font-family:var(--font-cond);font-size:11px;letter-spacing:1px;color:var(--gray-700)}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .circ-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  #nav{padding:0 1.5rem}
+  .nav-links,.nav-btn{display:none}
+  .burger{display:flex}
+  .hero{padding:0 1.5rem 4rem}
+  .scroll-hint{right:1.5rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .cars,.circ,.apply{padding:4rem 1.5rem}
+  .grid{grid-template-columns:1fr}
+  .cars-hd{flex-direction:column;align-items:flex-start;gap:8px}
+  .xp{grid-template-columns:1fr}
+  .xp-img{min-height:280px}
+  .xp-txt{padding:3rem 1.5rem}
+  .xp-txt .sec-title{font-size:36px}
+  .row{grid-template-columns:1fr}
+  .form-box{padding:1.5rem}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:2rem 1.5rem}
+  .flinks{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:480px){
+  .hero h1{font-size:52px}
+  .sec-title{font-size:38px}
+  .apply h2{font-size:44px}
+  .hero-btns{flex-direction:column;align-items:flex-start;gap:12px}
+  .circ-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ████ NAVBAR ████ -->
+<nav id="nav">
+  <a href="#" class="logo">APEX<span>GT</span></a>
+  <ul class="nav-links">
+    <li><a href="#modeles">Modèles</a></li>
+    <li><a href="#xp">Expérience</a></li>
+    <li><a href="#circuits">Circuits</a></li>
+    <li><a href="#apply">Contact</a></li>
+  </ul>
+  <button class="nav-btn" id="navBtn">Réserver</button>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Menu mobile -->
+<div id="mob">
+  <a href="#modeles" class="mob-a">Modèles</a>
+  <a href="#xp"      class="mob-a">Expérience</a>
+  <a href="#circuits"class="mob-a">Circuits</a>
+  <a href="#apply"   class="mob-a">Réserver</a>
+</div>
+
+<!-- ████ HERO ████ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-body">
+    <div class="badge"><span class="dot"></span>Driving Academy — Depuis 2015</div>
+    <h1>Maîtrisez<br>l'art de la<br><span>supercar</span></h1>
+    <p>ApexGT vous ouvre les portes des plus grandes supercars au monde. Formation, essais exclusifs et sensations inégalées sur les circuits les plus mythiques.</p>
+    <div class="hero-btns">
+      <a href="#modeles" class="btn btn-red">Découvrir la flotte</a>
+      <a href="#xp"      class="btn btn-border"><span class="triangle"></span>Voir en piste</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ████ STATS ████ -->
+<div class="stats">
+  <div class="stat"><span class="snum" data-t="340">0</span><span class="ssuf">+</span><span class="slbl">km/h testés</span></div>
+  <div class="stat"><span class="snum" data-t="12">0</span><span class="slbl">circuits exclusifs</span></div>
+  <div class="stat"><span class="snum" data-t="4800">0</span><span class="ssuf">+</span><span class="slbl">pilotes formés</span></div>
+  <div class="stat"><span class="snum" data-t="24">0</span><span class="slbl">supercars dispo</span></div>
+</div>
+
+<!-- ████ VOITURES ████ -->
+<section class="cars" id="modeles">
+  <div class="cars-hd">
+    <div>
+      <p class="eyebrow">Notre flotte</p>
+      <h2 class="sec-title">Choisissez votre supercar</h2>
+    </div>
+    <span class="cars-nb">06 modèles disponibles</span>
+  </div>
+  <div class="grid">
+
+    <!-- Lamborghini -->
+    <article class="card rev d1" data-car="huracan">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80" alt="Lamborghini Huracán EVO" loading="lazy">
+      <div class="ctop"><span class="cpill">Lamborghini</span><span class="cprice">890 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">Huracán EVO</h3>
+        <div class="cspecs">
+          <div><span class="sv">640 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">2.9 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">325 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+    <!-- Ferrari -->
+    <article class="card rev d2" data-car="ferrari">
+      <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800&q=80" alt="Ferrari 488 GTB" loading="lazy">
+      <div class="ctop"><span class="cpill">Ferrari</span><span class="cprice">950 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">488 GTB</h3>
+        <div class="cspecs">
+          <div><span class="sv">670 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">3.0 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">330 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+    <!-- Porsche -->
+    <article class="card rev d3" data-car="porsche">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80" alt="Porsche 911 GT3" loading="lazy">
+      <div class="ctop"><span class="cpill">Porsche</span><span class="cprice">790 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">911 GT3</h3>
+        <div class="cspecs">
+          <div><span class="sv">510 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">3.4 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">318 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+    <!-- McLaren -->
+    <article class="card rev d4" data-car="mclaren">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="McLaren 720S" loading="lazy">
+      <div class="ctop"><span class="cpill">McLaren</span><span class="cprice">1 100 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">720S</h3>
+        <div class="cspecs">
+          <div><span class="sv">720 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">2.8 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">341 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+    <!-- Bugatti -->
+    <article class="card rev d5" data-car="bugatti">
+      <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=800&q=80" alt="Bugatti Chiron Sport" loading="lazy">
+      <div class="ctop"><span class="cpill">Bugatti</span><span class="cprice">4 500 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">Chiron Sport</h3>
+        <div class="cspecs">
+          <div><span class="sv">1500 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">2.4 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">420 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+    <!-- Aston Martin -->
+    <article class="card rev d6" data-car="aston">
+      <img src="https://images.unsplash.com/photo-1611016186353-9af58c69a533?w=800&q=80" alt="Aston Martin DB12" loading="lazy">
+      <div class="ctop"><span class="cpill">Aston Martin</span><span class="cprice">1 050 € / session</span></div>
+      <div class="cinfo">
+        <h3 class="cname">DB12</h3>
+        <div class="cspecs">
+          <div><span class="sv">671 ch</span><span class="sk">Puissance</span></div>
+          <div><span class="sv">3.5 s</span><span class="sk">0–100</span></div>
+          <div><span class="sv">325 km/h</span><span class="sk">Vmax</span></div>
+        </div>
+      </div>
+      <div class="cov"><button class="cov-btn res">Réserver cette expérience</button></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ████ EXPERIENCE ████ -->
+<section class="xp" id="xp">
+  <div class="xp-img rev">
+    <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80" alt="Sur le circuit" loading="lazy">
+    <div class="xp-fade"></div>
+  </div>
+  <div class="xp-txt rev d2">
+    <p class="eyebrow">L'expérience ApexGT</p>
+    <h2 class="sec-title">Au-delà de<br>la conduite</h2>
+    <p class="xp-p">Chaque session ApexGT est bien plus qu'un simple tour de circuit. Vous êtes accompagné par des pilotes professionnels, bénéficiez d'un briefing technique personnalisé et d'une analyse vidéo complète de votre conduite.</p>
+    <ul class="xp-list">
+      <li class="xp-li"><span class="xp-dot"></span>Briefing personnalisé avec un pilote pro</li>
+      <li class="xp-li"><span class="xp-dot"></span>Équipement pilote fourni (combinaison, casque, gants)</li>
+      <li class="xp-li"><span class="xp-dot"></span>Analyse vidéo embarquée de vos tours</li>
+      <li class="xp-li"><span class="xp-dot"></span>Accès paddock VIP et hospitalité premium</li>
+      <li class="xp-li"><span class="xp-dot"></span>Photos et vidéos HD de votre session offertes</li>
+    </ul>
+    <a href="#apply" class="btn btn-red">Réserver mon expérience</a>
+  </div>
+</section>
+
+<!-- ████ CIRCUITS ████ -->
+<section class="circ" id="circuits">
+  <div class="circ-hd rev">
+    <p class="eyebrow">Nos pistes</p>
+    <h2 class="sec-title">Circuits iconiques</h2>
+  </div>
+  <div class="circ-grid">
+    <div class="cc rev d1">
+      <img src="https://images.unsplash.com/photo-1541348263662-e068662d82af?w=600&q=80" alt="Monaco" loading="lazy">
+      <div class="cc-info"><p class="cc-co">Monaco</p><p class="cc-nm">Circuit de Monaco</p></div>
+    </div>
+    <div class="cc rev d2">
+      <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80" alt="Nürburgring" loading="lazy">
+      <div class="cc-info"><p class="cc-co">Allemagne</p><p class="cc-nm">Nürburgring GP</p></div>
+    </div>
+    <div class="cc rev d3">
+      <img src="https://images.unsplash.com/photo-1621534416159-9a6dc0b43c64?w=600&q=80" alt="Spa" loading="lazy">
+      <div class="cc-info"><p class="cc-co">Belgique</p><p class="cc-nm">Spa-Francorchamps</p></div>
+    </div>
+    <div class="cc rev d4">
+      <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80" alt="Paul Ricard" loading="lazy">
+      <div class="cc-info"><p class="cc-co">France</p><p class="cc-nm">Paul Ricard</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ FORMULAIRE RÉSERVATION ████ -->
+<section class="apply" id="apply">
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <div class="ring ring3"></div>
+  <div class="apply-in rev">
+    <p class="eyebrow">Prêt à démarrer ?</p>
+    <h2>Réservez votre<br>expérience</h2>
+    <p class="apply-sub">Nous créons un programme entièrement sur-mesure pour vous.<br>Ce formulaire prend moins de 5 minutes.</p>
+
+    <div class="form-box" id="formBox">
+      <div class="row">
+        <div class="fg"><label for="fn">Prénom</label><input type="text" id="fn" placeholder="Jean"></div>
+        <div class="fg"><label for="ln">Nom</label><input type="text" id="ln" placeholder="Dupont"></div>
+      </div>
+      <div class="row">
+        <div class="fg"><label for="em">Email</label><input type="email" id="em" placeholder="jean@exemple.fr"></div>
+        <div class="fg"><label for="ph">Téléphone</label><input type="tel" id="ph" placeholder="+33 6 00 00 00 00"></div>
+      </div>
+      <div class="row">
+        <div class="fg">
+          <label for="ca">Supercar choisie</label>
+          <select id="ca">
+            <option value="">— Sélectionner —</option>
+            <option value="huracan">Lamborghini Huracán EVO — 890 €</option>
+            <option value="ferrari">Ferrari 488 GTB — 950 €</option>
+            <option value="porsche">Porsche 911 GT3 — 790 €</option>
+            <option value="mclaren">McLaren 720S — 1 100 €</option>
+            <option value="bugatti">Bugatti Chiron Sport — 4 500 €</option>
+            <option value="aston">Aston Martin DB12 — 1 050 €</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="ci">Circuit préféré</label>
+          <select id="ci">
+            <option value="">— Sélectionner —</option>
+            <option value="monaco">Circuit de Monaco</option>
+            <option value="nurburgring">Nürburgring GP</option>
+            <option value="spa">Spa-Francorchamps</option>
+            <option value="paul-ricard">Paul Ricard</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg fg-full">
+        <label for="msg">Message (optionnel)</label>
+        <textarea id="msg" rows="3" placeholder="Dites-nous en plus sur votre projet…"></textarea>
+      </div>
+      <button class="btn btn-red btn-full" id="sendBtn">Envoyer ma demande</button>
+    </div>
+
+    <div class="ok-box" id="okBox">
+      <div class="ok-ico">✓</div>
+      <h3>Demande envoyée !</h3>
+      <p>Notre équipe vous contactera sous 24h pour finaliser votre expérience ApexGT.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ████ FOOTER ████ -->
+<footer>
+  <span class="flogo">APEX<span>GT</span></span>
+  <ul class="flinks">
+    <li><a href="#">Mentions légales</a></li>
+    <li><a href="#">Confidentialité</a></li>
+    <li><a href="#">CGV</a></li>
+    <li><a href="#">Presse</a></li>
+  </ul>
+  <span class="fcopy">© 2026 ApexGT. Tous droits réservés.</span>
+</footer>
+
+<!-- ████ JAVASCRIPT ████ -->
+<script>
+/* ── Utilitaire scroll ── */
+const nav = document.getElementById('nav');
+function goTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16, behavior:'smooth'});
+}
+
+/* ── Navbar au scroll ── */
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+/* ── Bouton "Réserver" navbar ── */
+document.getElementById('navBtn').addEventListener('click', () => goTo('apply'));
+
+/* ── Burger mobile ── */
+const burger = document.getElementById('burger');
+const mob    = document.getElementById('mob');
+burger.addEventListener('click', () => {
+  const o = mob.classList.toggle('open');
+  burger.classList.toggle('open', o);
+});
+document.querySelectorAll('.mob-a').forEach(a => a.addEventListener('click', () => {
+  mob.classList.remove('open');
+  burger.classList.remove('open');
+}));
+
+/* ── Smooth scroll sur tous les liens # ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    if(document.getElementById(id)){ e.preventDefault(); goTo(id); }
+  });
+});
+
+/* ── Compteurs animés ── */
+let done = false;
+function countUp(el){
+  const target = parseInt(el.dataset.t);
+  const inc = target / (1800/16);
+  let cur = 0;
+  const t = setInterval(() => {
+    cur += inc;
+    if(cur >= target){ cur = target; clearInterval(t); }
+    el.textContent = Math.round(cur).toLocaleString('fr-FR');
+  }, 16);
+}
+new IntersectionObserver(e => {
+  if(e[0].isIntersecting && !done){
+    done = true;
+    document.querySelectorAll('.snum').forEach(countUp);
+  }
+}, {threshold:.4}).observe(document.querySelector('.stats'));
+
+/* ── Reveal au scroll ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); ro.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.rev').forEach(el => ro.observe(el));
+
+/* ── Clic sur une voiture → pré-selectionne + scroll vers formulaire ── */
+document.querySelectorAll('.res').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const car = btn.closest('.card').dataset.car;
+    document.getElementById('ca').value = car;
+    goTo('apply');
+  });
+});
+
+/* ── Validation formulaire ── */
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function err(el, msg){
+  el.style.borderColor = '#e74c3c';
+  let e = el.parentElement.querySelector('.ferr');
+  if(!e){ e = document.createElement('span'); e.className='ferr'; el.parentElement.appendChild(e); }
+  e.textContent = msg;
+}
+function ok(el){
+  el.style.borderColor = '';
+  const e = el.parentElement.querySelector('.ferr');
+  if(e) e.remove();
+}
+['fn','ln','em','ph','ca','ci'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', () => ok(el));
+});
+document.getElementById('sendBtn').addEventListener('click', () => {
+  const g = id => document.getElementById(id);
+  let valid = true;
+  if(!g('fn').value.trim())     { err(g('fn'),'Prénom requis');          valid=false; } else ok(g('fn'));
+  if(!g('ln').value.trim())     { err(g('ln'),'Nom requis');              valid=false; } else ok(g('ln'));
+  if(!isEmail(g('em').value))   { err(g('em'),'Email invalide');          valid=false; } else ok(g('em'));
+  if(!g('ph').value.trim())     { err(g('ph'),'Téléphone requis');        valid=false; } else ok(g('ph'));
+  if(!g('ca').value)            { err(g('ca'),'Choisissez une voiture');  valid=false; } else ok(g('ca'));
+  if(!g('ci').value)            { err(g('ci'),'Choisissez un circuit');   valid=false; } else ok(g('ci'));
+  if(!valid) return;
+  const btn = document.getElementById('sendBtn');
+  btn.textContent='Envoi en cours…'; btn.disabled=true; btn.style.opacity='.6';
+  setTimeout(() => {
+    document.getElementById('formBox').style.display='none';
+    document.getElementById('okBox').classList.add('show');
+    document.getElementById('okBox').scrollIntoView({behavior:'smooth',block:'center'});
+  }, 1400);
+});
+
+/* ── Touche Entrée → scroll vers formulaire ── */
+document.addEventListener('keydown', e => {
+  if(e.key==='Enter' && !['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) goTo('apply');
+});
+</script>
+</body>
+</html>
